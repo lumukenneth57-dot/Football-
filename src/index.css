@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #00FF00;
+  --color-panel: #151619;
+  --color-border: #2D2E32;
+  --font-mono: "JetBrains Mono", "Roboto Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-[#E4E3E0] font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-panel border border-border rounded-xl backdrop-blur-md;
+  }
+  
+  .tech-button {
+    @apply px-4 py-2 bg-brand text-black font-bold rounded-lg transition-transform active:scale-95 hover:brightness-110 disabled:opacity-50;
+  }
+
+  .data-label {
+    @apply text-[10px] uppercase tracking-wider text-gray-500 font-mono;
+  }
+
+  .data-value {
+    @apply font-mono text-sm;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-800 rounded-full;
+}
+
